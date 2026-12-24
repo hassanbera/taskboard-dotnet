@@ -102,23 +102,14 @@ class AppComponent {
   close() {
     this.panel.set("");
   }
-  money(c: number) {
-    return new Intl.NumberFormat("tr-TR", {
-      style: "currency",
-      currency: "TRY",
-    }).format(c / 100);
-  }
+  // A due date is a calendar day ("2027-02-28" parses as UTC midnight); formatting it in the
+  // viewer's zone would show the previous day west of UTC.
   date(d: string) {
     return new Date(d).toLocaleDateString("tr-TR", {
       day: "numeric",
       month: "short",
       year: "numeric",
-    });
-  }
-  time(d: string) {
-    return new Date(d).toLocaleTimeString("tr-TR", {
-      hour: "2-digit",
-      minute: "2-digit",
+      timeZone: "UTC",
     });
   }
   boards = signal<Board[]>([]);
