@@ -8,6 +8,6 @@
 - 1440 px masaüstü ve 390 px telefon görünümü; sayfada yatay taşma olmaması.
 - Sidebar ve ana içeriğin aynı belge başlangıcında hizalanması.
 
-Test senaryoları [api.test.mjs](../tests/api.test.mjs) içinde gerçek HTTP istekleriyle tanımlıdır. Her test çalışması kendi veritabanı, portu ve derleme klasörünü kullanır. Ekran görüntüleri gerçek uygulamadan alınmıştır.
+Test senaryoları [api.test.mjs](../tests/api.test.mjs) içinde gerçek HTTP istekleriyle tanımlıdır. Her test çalışması kendi veritabanı, portu ve derleme klasörünü kullanır. Ekran görüntüleri, bu arayüz aynı API sözleşmesini sunan Spring Boot arka ucuna bağlıyken alınmıştır.
 
 Aynı derleme ve test adımları her push'ta [.github/workflows/ci.yml](../.github/workflows/ci.yml) ile çalışır.
