@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { randomUUID, createHmac } from "node:crypto";
-import { createServer } from "node:http";
+import { randomUUID } from "node:crypto";
 const base = process.env.TEST_API;
 if (!base)
   throw new Error(
@@ -19,7 +18,6 @@ async function request(method, path, body, status = 200) {
 }
 const get = (p) => request("GET", p);
 const post = (p, b, status) => request("POST", p, b, status);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 test("database health", async () =>
   assert.equal((await get("health")).status, "ok"));
 test("unknown ID is rejected", async () => {
