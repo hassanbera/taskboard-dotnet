@@ -15,7 +15,7 @@ Fikirden tamamlanana. Ekibin için sade bir Kanban çalışma alanı.
 ## Özellikler
 
 - Birden fazla pano ve özel sütunlar
-- Kart oluşturma, düzenleme, silme ve sürükleyerek taşıma
+- Kart oluşturma, düzenleme, silme ve sürükleyerek sütun değiştirme
 - Klavye ile sütun seçimi, etiket, görevli, öncelik ve son tarih
 - Arama, öncelik filtresi ve ilerleme özeti
 - Farklı panolar arasında yanlış kart taşımaya karşı kontrol
@@ -96,7 +96,7 @@ Repo kökünde:
 npm test
 ```
 
-Test scripti kendi rastgele isimli veritabanını oluşturur, backend'i derler, ayrı bir portta başlatır ve HTTP testlerini çalıştırır. Sonunda yalnızca kendi oluşturduğu test veritabanını kaldırır. Geliştirme kayıtlarına dokunmaz. Docker çalışıyor olmalıdır. Sunucu çıktısı `test-results/server.log` dosyasına yazılır. DOTNET_CMD ortam değişkeni farklı bir dotnet çalıştırıcısı seçebilir.
+Test scripti kendi rastgele isimli veritabanını oluşturur, backend'i derler, ayrı bir portta başlatır ve HTTP testlerini çalıştırır. Sonunda yalnızca kendi oluşturduğu test veritabanını kaldırır. Geliştirme kayıtlarına dokunmaz. Docker çalışıyor olmalıdır. Sunucu çıktısı `test-results/server.log` dosyasına yazılır. DOTNET_CMD ortam değişkeni farklı bir dotnet çalıştırıcısı seçebilir. Aynı adımlar her push'ta `.github/workflows/ci.yml` ile çalışır.
 
 Üretim derlemeleri:
 
@@ -113,8 +113,6 @@ npm run build
 
 `DB_CONNECTION` (yerel PostgreSQL bağlantısı; port 55502) ve `APP_URLS` (varsayılan `http://127.0.0.1:4202`). Yerel Compose hesabı `app`, parolası `local-development-only` değeridir; bunlar sadece yerel geliştirme içindir. Dağıtımda environment secret kullan.
 
-Kartlar hedef sütunun sonuna gider; sütun içi özel sıralama bulunmaz. İlerleme, son sütundaki kartların tüm kartlara oranıdır. Görevli alanı serbest metindir.
+Kart sırası saklanmaz: sütundaki kartlar oluşturulma zamanına göre dizilir, sürüklenen kart yalnızca sütun değiştirir ve yeni sütunda kendi oluşturulma zamanının düştüğü yerde görünür. Sütun içi sıralama bu sürümde yoktur. Başka panodaki sütuna taşıma 409 ile reddedilir. İlerleme, son sütundaki kartların tüm kartlara oranıdır. Görevli alanı serbest metindir.
 
 Bu sürüm tek çalışma alanlıdır; giriş ve kullanıcı bazında yetkilendirme içermez. API ve geliştirme arayüzü varsayılan olarak localhost üzerinde dinler. Üretim için kimlik doğrulama ve yetkilendirme ekle, Angular `frontend/dist/browser` çıktısını statik sun, aynı origin altındaki `/api` isteklerini backend'e yönlendir. Backend'in ağ dinleme adresini dağıtım ortamında açıkça yapılandır.
-
-CI örneği [docs/ci.yml](docs/ci.yml) içinde bulunur. GitHub Actions workflow yazma yetkili bir oturumda `.github/workflows/ci.yml` yoluna taşıyarak etkinleştirilebilir.
